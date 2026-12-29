@@ -1,33 +1,54 @@
-# ANN-Portfolio-Performance-Predictor
-
 # Investment Portfolio Performance Predictor
 
-This project utilizes an Artificial Neural Network (ANN) to predict the annual return of investment portfolios based on historical financial metrics. By analyzing complex, non-linear patterns in financial data, this model assists in performance forecasting.
+This project uses an Artificial Neural Network (ANN) to predict the annual return of investment portfolios based on investor demographics, risk tolerance, and historical performance metrics.
 
 ## 🚀 Objective
-To build a high-performance regression model that predicts `annual_return` based on features such as age, income, risk score, and previous market performance.
+Build a regression ANN model to predict `annual_return` from features such as age, income, investment amount, risk score, experience, market exposure, diversification, and previous return.
 
 ## 📊 Dataset
-The model was trained on the `PredictingInvestmentPortfolioPerformance.csv` dataset, containing 5,000 entries with 11 financial indicators.
+The notebook loads `PredictingInvestmentPortfolioPerformance.csv` (5,000 rows, 11 columns) directly from the [YBIFoundation/DeepLearning](https://github.com/YBIFoundation/DeepLearning/raw/main/PredictingInvestmentPortfolioPerformance.csv) repository.
+
+The two target-derived columns (`return_binary` and `return_category`) are excluded from the input features `X` to prevent target leakage, leaving 8 input features.
 
 ## 🛠️ Technical Stack
 * **Python**
-* **TensorFlow/Keras** (for ANN architecture)
-* **Scikit-Learn** (for preprocessing and evaluation)
-* **Pandas & NumPy** (for data manipulation)
+* **TensorFlow / Keras** (ANN regression model)
+* **Scikit-Learn** (train/test split, `StandardScaler`, evaluation metrics)
+* **Pandas & NumPy** (data handling)
+* **Matplotlib** (data visualization)
 
 ## 🧠 Model Architecture
-The ANN was built using a Sequential model with:
-* **Input Layer**: Normalized features.
-* **Hidden Layers**: Dense layers with ReLU activation to learn non-linear patterns.
-* **Dropout Layers**: Implemented (0.2 rate) to prevent overfitting.
-* **Output Layer**: Linear activation for regression.
+Sequential ANN model trained with `Adam(learning_rate=0.001)`, `mse` loss, `mae` metric, `batch_size=32`, `epochs=100`, and `validation_split=0.2`:
+* **Input Layer**: `Input(shape=(8,))` (standardized features via `StandardScaler`)
+* **Hidden Layer 1**: `Dense(64, activation='relu')` + `Dropout(0.2)`
+* **Hidden Layer 2**: `Dense(32, activation='relu')` + `Dropout(0.2)`
+* **Hidden Layer 3**: `Dense(16, activation='relu')`
+* **Output Layer**: `Dense(1, activation='linear')`
 
 ## 📈 Evaluation Results
-* **MAPE**: [0.1445]
-* **R2 Score**: [0.7743]
+On the 80/20 test split (`random_state=2529`):
+* **R2 Score**: `0.7743`
+* **RMSE**: `2.9968`
+* **MAPE**: `0.1445`
+
+> **Note:** `annual_return` includes negative values and one `0.0` value (row 706), so MAPE can become unstable across different random splits. Use **R2 Score** and **RMSE** as the primary metrics.
 
 ## 📝 How to Use
-1. Clone this repository.
-2. Install dependencies: `pip install pandas numpy scikit-learn tensorflow matplotlib`
-3. Run the script: `python your_script_name.py`
+### Option 1: Google Colab (Recommended)
+1. Upload `ANN_Portfolio_Performance_Predictor.ipynb` to [Google Colab](https://colab.research.google.com/) (or open it directly from GitHub in Colab).
+2. Click **Runtime → Run all**.
+
+### Option 2: Local Jupyter Notebook
+1. Clone this repository:
+   ```bash
+   git clone https://github.com/adityavardhan123singh-maker/ANN-Portfolio-Performance-Predictor.git
+   cd ANN-Portfolio-Performance-Predictor
+   ```
+2. Install dependencies:
+   ```bash
+   pip install -r requirements.txt
+   ```
+3. Launch Jupyter and open the notebook:
+   ```bash
+   jupyter notebook ANN_Portfolio_Performance_Predictor.ipynb
+   ```
