@@ -26,10 +26,10 @@ Sequential ANN model trained with `Adam(learning_rate=0.001)`, `mse` loss, `mae`
 * **Output Layer**: `Dense(1, activation='linear')`
 
 ## 📈 Evaluation Results
-On the 80/20 test split (`random_state=2529`):
-* **R2 Score**: `0.7743`
-* **RMSE**: `2.9968`
-* **MAPE**: `0.1445`
+On the 80/20 test split (`random_state=2529`, `tf.keras.utils.set_random_seed(2529)`):
+* **R2 Score**: `0.7516`
+* **RMSE**: `3.1441`
+* **MAPE**: `0.1487`
 
 > **Note:** `annual_return` includes negative values and one `0.0` value (row 706), so MAPE can become unstable across different random splits. Use **R2 Score** and **RMSE** as the primary metrics.
 
